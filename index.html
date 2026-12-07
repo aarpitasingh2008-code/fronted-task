@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCraft | Career & Skill Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">C</div>
+            <h2>CareerCraft</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard">🏠 Dashboard</a>
+            <a href="#" class="nav-link" data-page="careers">💼 Career Explorer</a>
+            <a href="#" class="nav-link" data-page="skills">🎯 Skill Tracker</a>
+            <a href="#" class="nav-link" data-page="roadmap">🗺️ Roadmap</a>
+            <a href="#" class="nav-link" data-page="quiz">🧠 Career Quiz</a>
+            <a href="#" class="nav-link" data-page="saved">⭐ Saved Careers</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h3>Need guidance?</h3>
+                <p>Discover your strengths and build your future.</p>
+                <button onclick="showPage('quiz')">Take Career Quiz →</button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <h4>Student</h4>
+                    <p>Career Explorer</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p class="subtitle">Your personal career development space</p>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" id="globalSearch" placeholder="Search careers...">
+                </div>
+                <div class="top-avatar">S</div>
+            </div>
+        </header>
+
+        
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-card">
+                <div>
+                    <p class="welcome-small">WELCOME BACK 👋</p>
+                    <h1>Build your future,<br>one skill at a time.</h1>
+                    <p>Explore careers, develop skills, and get ready for your dream job.</p>
+                    <button class="primary-btn" onclick="showPage('careers')">Explore Careers →</button>
+                </div>
+                <div class="welcome-art">🚀</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon purple">🎯</div>
+                    <p>Skills Tracked</p>
+                    <h2 id="statSkills">0</h2>
+                    <span>Skills in your profile</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📈</div>
+                    <p>Learning Progress</p>
+                    <h2 id="statProgress">0%</h2>
+                    <span>Overall skill progress</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">⭐</div>
+                    <p>Saved Careers</p>
+                    <h2 id="statSaved">0</h2>
+                    <span>Careers you like</span>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✅</div>
+                    <p>Roadmap Tasks</p>
+                    <h2 id="statTasks">0</h2>
+                    <span>Tasks completed</span>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recommended Careers</h2>
+                            <p>Explore popular career paths</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('careers')">View all →</button>
+                    </div>
+                    <div id="dashboardCareers" class="career-list"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Your Skills</h2>
+                            <p>Current learning progress</p>
+                        </div>
+                        <button class="text-btn" onclick="showPage('skills')">Manage →</button>
+                    </div>
+                    <div id="dashboardSkills"></div>
+                </div>
+            </div>
+
+            <div class="panel roadmap-preview">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Learning Roadmap</h2>
+                        <p>Stay consistent with your goals</p>
+                    </div>
+                    <button class="text-btn" onclick="showPage('roadmap')">View roadmap →</button>
+                </div>
+                <div id="dashboardRoadmap"></div>
+            </div>
+
+        </section>
+
+        <!-- CAREERS PAGE -->
+        <section class="page" id="careers">
+            <div class="page-intro">
+                <h1>Explore Career Paths 💼</h1>
+                <p>Discover careers that match your interests and skills.</p>
+            </div>
+
+            <div class="filter-row">
+                <input type="text" id="careerSearch" placeholder="Search career..." class="filter-input">
+                <select id="careerCategory" class="filter-input">
+                    <option value="all">All Categories</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Design">Design</option>
+                    <option value="Data">Data</option>
+                    <option value="Business">Business</option>
+                </select>
+            </div>
+
+            <div id="careerGrid" class="career-grid"></div>
+        </section>
+
+        <!-- SKILLS PAGE -->
+        <section class="page" id="skills">
+            <div class="page-intro">
+                <h1>Skill Tracker 🎯</h1>
+                <p>Track the skills you are learning and improve your proficiency.</p>
+            </div>
+
+            <div class="panel">
+                <h2>Add a New Skill</h2>
+
+                <form id="skillForm" class="skill-form">
+                    <input type="text" id="skillName" placeholder="Skill name (e.g. JavaScript)" required>
+
+                    <select id="skillLevel">
+                        <option value="20">Beginner</option>
+                        <option value="40">Basic</option>
+                        <option value="60">Intermediate</option>
+                        <option value="80">Advanced</option>
+                        <option value="100">Expert</option>
+                    </select>
+
+                    <button type="submit" class="primary-btn">+ Add Skill</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Skills</h2>
+                        <p>Update your skills as you learn</p>
+                    </div>
+                </div>
+
+                <div id="skillList" class="skill-list"></div>
+            </div>
+        </section>
+
+        <!-- ROADMAP PAGE -->
+        <section class="page" id="roadmap">
+            <div class="page-intro">
+                <h1>Your Learning Roadmap 🗺️</h1>
+                <p>Follow these steps to prepare yourself for a career in technology.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Frontend Developer Roadmap</h2>
+                        <p>Complete each step at your own pace.</p>
+                    </div>
+                </div>
+
+                <div id="roadmapList" class="roadmap-list"></div>
+            </div>
+        </section>
+
+        <!-- QUIZ PAGE -->
+        <section class="page" id="quiz">
+            <div class="page-intro">
+                <h1>Career Interest Quiz 🧠</h1>
+                <p>Answer these questions to discover career areas you might enjoy.</p>
+            </div>
+
+            <div class="panel quiz-panel">
+                <div id="quizContainer"></div>
+            </div>
+        </section>
+
+        <!-- SAVED PAGE -->
+        <section class="page" id="saved">
+            <div class="page-intro">
+                <h1>Saved Careers ⭐</h1>
+                <p>Your favourite career options in one place.</p>
+            </div>
+
+            <div id="savedGrid" class="career-grid"></div>
+        </section>
+
+        <footer>
+            <p>CareerCraft © 2026 | Learn. Grow. Achieve.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
